@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'sesson12_bai2'
+version = '0.0.1-SNAPSHOT'
+description = 'PTIT_CNTT1_IT210_Session12_Bai2'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Khai báo cũ
+    // 1. lombok - khai báo với runtime
+//    runtimeOnly('org.projectlombok:lombok')
+    // khai báo thực thi tại thời điểm chạy thay vì thời điểm biên dịch
+    // Lỗi Lombok không phải runtime dependency
+
+//    testImplementation 'org.springframework.boot:spring-boot-starter-validation'
+
+
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

@@ -1,0 +1,7 @@
+Phần 1:  Trong Spring Boot, khi thêm các thư viện thuộc hệ sinh thái Spring,
+        chúng ta thường không cần ghi rõ số phiên bản (version)?
+    --> Vì Spring Boot sử dụng cơ chế Dependency Management (Quản lý phụ thuộc tập trung)
+    cụ thể, Spring Boot cung cấp 1 BOM spring-boot-dependencies
+    hoạt đôngj khi khai báo cài đặt trong file bulild.gradle:
+                id 'org.springframework.boot' version '4.0.5'
+                id 'io.spring.dependency-management' version '1.1.7'
